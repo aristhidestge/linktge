@@ -60,9 +60,9 @@
         /* Animação dos elementos flutuantes de games */
         .floating-icon {
             position: absolute;
-            bottom: -50px; /* Começa abaixo da tela */
+            bottom: -50px;
             opacity: 0;
-            pointer-events: none; /* Garante que não interfiram nos cliques */
+            pointer-events: none;
             animation: floatUp linear infinite;
         }
 
@@ -70,21 +70,10 @@
             0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
             10% { opacity: 0.5; }
             90% { opacity: 0.5; }
-            /* Usa um valor muito maior (como -150vh) para garantir que saia por cima, independente do tamanho da tela */
             100% { transform: translateY(-150vh) rotate(360deg) scale(1.1); opacity: 0; }
         }
 
-        /* Nova Animação da Nave Espacial (Trajetória Complexa) */
-        @keyframes flyShipComplex {
-            0% { transform: translate(-20vw, 120vh) rotate(35deg) scale(0.7); opacity: 0; }
-            5% { opacity: 1; transform: translate(20vw, 80vh) rotate(20deg) scale(0.8); }
-            15% { transform: translate(80vw, 50vh) rotate(60deg) scale(1); }
-            40% { transform: translate(40vw, 20vh) rotate(-10deg) scale(1.1); }
-            60% { transform: translate(90vw, -10vh) rotate(45deg) scale(0.9); }
-            85% { transform: translate(120vw, -30vh) rotate(45deg) scale(0.7); opacity: 0; }
-            100% { transform: translate(120vw, -30vh); opacity: 0; }
-        }
-
+        /* Animação da Nave Espacial */
         .spaceship-container {
             position: absolute;
             pointer-events: none;
@@ -214,7 +203,7 @@
 <body class="bg-[#050510] text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-indigo-500/30">
     
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <!-- Nebulosas de cor ao fundo (Brilho Neon reforçado) -->
+        <!-- Nebulosas de cor ao fundo -->
         <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-500/30 blur-[100px] animate-pulse"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-500/30 blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
         <div class="absolute top-[30%] left-[30%] w-[40vw] h-[40vw] rounded-full bg-cyan-500/10 blur-[120px] animate-pulse" style="animation-delay: 4s;"></div>
@@ -223,27 +212,21 @@
         <div class="gaming-grid"></div>
 
         <!-- Ícones flutuantes -->
-        <!-- Controle de Vídeogame -->
         <svg class="floating-icon w-8 h-8 left-[10%] text-indigo-400" style="animation-duration: 18s; animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
             <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 8 18.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
         </svg>
-        <!-- D-Pad -->
         <svg class="floating-icon w-7 h-7 left-[25%] text-purple-400" style="animation-duration: 25s; animation-delay: 4s;" viewBox="0 0 24 24" fill="currentColor">
              <path d="M15 3h-6v6H3v6h6v6h6v-6h6V9h-6V3z"/>
         </svg>
-        <!-- Mouse Gamer -->
         <svg class="floating-icon w-7 h-7 left-[40%] text-green-400" style="animation-duration: 21s; animation-delay: 2s;" viewBox="0 0 24 24" fill="currentColor">
             <path d="M13 1.07V9h7c0-4.08-3.05-7.44-7-7.93zM4 15c0 4.42 3.58 8 8 8s8-3.58 8-8v-4H4v4zm7-13.93C7.06 1.55 4 4.92 4 9h7V1.07z"/>
         </svg>
-        <!-- Troféu -->
         <svg class="floating-icon w-8 h-8 left-[55%] text-yellow-400" style="animation-duration: 20s; animation-delay: 6s;" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20.2 2H19.5V1C19.5.4 19.1 0 18.5 0H5.5C4.9 0 4.5.4 4.5 1V2H3.8C1.7 2 0 3.7 0 5.8V6C0 8.8 2.2 11.2 5 11.4C5.7 13.5 7.4 15 9.5 15.4V19H7.5C6.7 19 6 19.7 6 20.5V23.5C6 23.8 6.2 24 6.5 24H17.5C17.8 24 18 23.8 18 23.5V20.5C18 19.7 17.3 19 16.5 19H14.5V15.4C16.6 15 18.3 13.5 19 11.4C21.8 11.2 24 8.8 24 6V5.8C24 3.7 22.3 2 20.2 2ZM3.8 4H4.5V9.4C2.6 9 1.5 7.4 1.5 6V5.8C1.5 4.8 2.6 4 3.8 4ZM20.2 4C21.4 4 22.5 4.8 22.5 5.8V6C22.5 7.4 21.4 9 19.5 9.4V4H20.2Z"/>
         </svg>
-        <!-- Pacman -->
         <svg class="floating-icon w-7 h-7 left-[70%] text-cyan-400" style="animation-duration: 22s; animation-delay: 8s;" viewBox="0 0 24 24" fill="currentColor">
              <path d="M12 2C6.48 2 2 6.48 2 12v10l3-3 3 3 3-3 3 3 3-3 3 3V12c0-5.52-4.48-10-10-10zm-2 9c-.83 0-1.5-.67-1.5-1.5S9.17 8 10 8s1.5.67 1.5 1.5S10.83 11 10 11zm4 0c-.83 0-1.5-.67-1.5-1.5S14.17 8 15 8s1.5.67 1.5 1.5S15.83 11 15 11z"/>
         </svg>
-        <!-- Pokebola -->
         <svg class="floating-icon w-7 h-7 left-[85%] text-red-500" style="animation-duration: 19s; animation-delay: 1s;" viewBox="0 0 24 24" fill="currentColor">
              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2c3.84 0 7.04 2.72 7.8 6.33h-5.26c-.34-1.32-1.54-2.33-3-2.33s-2.66 1.01-3 2.33H3.2C3.96 6.72 7.16 4 12 4zm0 16c-3.84 0-7.04-2.72-7.8-6.33h5.26c.34 1.32 1.54 2.33 3 2.33s2.66-1.01 3-2.33h5.26c-.76 3.61-3.96 6.33-7.8 6.33zm0-8.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
         </svg>
@@ -274,17 +257,15 @@
 
         <header class="flex flex-col items-center mb-10 w-full animate-fade-in-up">
             <div class="mb-4 group cursor-pointer profile-container">
-                <!-- Sistema de Olho Robótico (Inicialização) -->
+                <!-- Sistema de Olho Robótico -->
                 <div class="cyborg-eye-overlay">
                     <div class="eye-lid-top"></div>
                     <div class="eye-lid-bottom"></div>
                 </div>
 
-                <!-- Efeito neon giratório vermelho -->
                 <div class="neon-spin-bg group-hover:scale-105 transition-transform duration-300"></div>
                 <div class="neon-spin-inner group-hover:scale-105 transition-transform duration-300"></div>
                 
-                <!-- Foto de Perfil -->
                 <img 
                     src="https://drive.google.com/uc?export=view&id=1shsQoFHwFbNgivc7-EHxQJCOetHokLfg" 
                     alt="Aristhides TGE" 
@@ -302,13 +283,11 @@
             
             <!-- Link 1: YouTube -->
             <div class="relative w-full animate-fade-in-up delay-1 group">
-                <!-- Alterado o link do Youtube para o formato youtube.com/channel ou user para forçar o app -->
-                <a href="https://www.youtube.com/@Aristhides_TGE" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-red-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] text-white overflow-hidden w-full">
-                    <div class="absolute left-5 flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 group-hover:bg-[#FF0000] group-hover:text-white transition-colors duration-300 text-slate-300">
+                <a href="https://www.youtube.com/@Aristhides_TGE" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pl-16 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-red-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] text-white w-full">
+                    <div class="absolute left-4 flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 group-hover:bg-[#FF0000] group-hover:text-white transition-colors duration-300 text-slate-300">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     </div>
-                    <!-- Adicionado text-sm no texto caso a tela seja pequena, e padding na esquerda -->
-                    <span class="w-full text-center font-medium pl-10 pr-2">Canal no YouTube</span>
+                    <span class="w-full text-center font-medium text-sm sm:text-base line-clamp-1">Canal no YouTube</span>
                 </a>
                 <button onclick="copySpecificLink('https://www.youtube.com/@Aristhides_TGE')" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-700/80 transition-colors z-20" title="Copiar este link">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -317,15 +296,12 @@
 
             <!-- Link 2: Instagram TGE -->
             <div class="relative w-full animate-fade-in-up delay-2 group">
-                <!-- Usar instagram.com/_u/username ajuda alguns dispositivos a forçar o app -->
-                <a href="https://instagram.com/_u/aristhides_tge" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-pink-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] text-white w-full">
-                    <div class="absolute left-5 flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 group-hover:bg-gradient-to-tr group-hover:from-yellow-500 group-hover:via-pink-500 group-hover:to-purple-500 group-hover:text-white transition-all duration-300 text-slate-300">
+                <a href="https://instagram.com/_u/aristhides_tge" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pl-16 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-pink-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] text-white w-full">
+                    <div class="absolute left-4 flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 group-hover:bg-gradient-to-tr group-hover:from-yellow-500 group-hover:via-pink-500 group-hover:to-purple-500 group-hover:text-white transition-all duration-300 text-slate-300">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
                     </div>
-                    <!-- pl-10 pr-2 centraliza e evita bater no 3 pontinhos -->
-                    <span class="w-full text-center font-medium pl-10 pr-2">Siga no Instagram</span>
+                    <span class="w-full text-center font-medium text-sm sm:text-base line-clamp-1">Siga no Instagram</span>
                 </a>
-                <!-- Link copiado volta a ser o normal -->
                 <button onclick="copySpecificLink('https://instagram.com/aristhides_tge')" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-700/80 transition-colors z-20" title="Copiar este link">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
                 </button>
@@ -333,9 +309,8 @@
 
             <!-- Link 3: Instagram de Viagens -->
             <div class="relative w-full animate-fade-in-up delay-3 group">
-                <!-- Usar instagram.com/_u/username ajuda alguns dispositivos a forçar o app -->
-                <a href="https://instagram.com/_u/voltamundo_of" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(16,185,129,0.2)] text-white w-full">
-                    <div class="absolute left-5 flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-slate-700 bg-slate-800 group-hover:border-emerald-500 transition-colors duration-300">
+                <a href="https://instagram.com/_u/voltamundo_of" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pl-16 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(16,185,129,0.2)] text-white w-full">
+                    <div class="absolute left-4 flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-slate-700 bg-slate-800 group-hover:border-emerald-500 transition-colors duration-300">
                         <img 
                             src="https://drive.google.com/uc?export=view&id=1NAMZ6NnCCdvzBlHKY-kGjYyuLp0hxsdd" 
                             alt="Volta ao Mundo"
@@ -343,10 +318,8 @@
                             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1NAMZ6NnCCdvzBlHKY-kGjYyuLp0hxsdd=s220';"
                         >
                     </div>
-                    <!-- CORREÇÃO TEXTO SOBREPOSTO: Adicionado max-w e text-sm no mobile (sm:text-base) e padding lateral -->
-                    <span class="w-full text-center font-medium text-sm sm:text-base pl-10 pr-2 line-clamp-1">Volta ao Mundo Oficial</span>
+                    <span class="w-full text-center font-medium text-sm sm:text-base line-clamp-1">Volta ao Mundo OF</span>
                 </a>
-                <!-- Link copiado volta a ser o normal -->
                 <button onclick="copySpecificLink('https://instagram.com/voltamundo_of')" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-700/80 transition-colors z-20" title="Copiar este link">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
                 </button>
@@ -354,11 +327,11 @@
 
             <!-- Link 4: X (Twitter) -->
             <div class="relative w-full animate-fade-in-up delay-4 group">
-                <a href="https://x.com/aristhides_tge" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-slate-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] text-white w-full">
-                    <div class="absolute left-5 flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 group-hover:bg-[#0f1419] group-hover:text-white transition-colors duration-300 text-slate-300">
+                <a href="https://x.com/aristhides_tge" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pl-16 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-slate-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] text-white w-full">
+                    <div class="absolute left-4 flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 group-hover:bg-[#0f1419] group-hover:text-white transition-colors duration-300 text-slate-300">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     </div>
-                    <span class="w-full text-center font-medium pl-10 pr-2">Acompanhe no X</span>
+                    <span class="w-full text-center font-medium text-sm sm:text-base line-clamp-1">Acompanhe no X</span>
                 </a>
                 <button onclick="copySpecificLink('https://x.com/aristhides_tge')" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-700/80 transition-colors z-20" title="Copiar este link">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -367,9 +340,8 @@
 
             <!-- Link 5: Perfil Pessoal (_aristhides) -->
             <div class="relative w-full animate-fade-in-up delay-5 group">
-                <!-- Usar instagram.com/_u/username ajuda alguns dispositivos a forçar o app -->
-                <a href="https://instagram.com/_u/_aristhides" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(79,70,229,0.2)] text-white w-full">
-                    <div class="absolute left-5 flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-slate-700 bg-slate-800 group-hover:border-indigo-500 transition-colors duration-300">
+                <a href="https://instagram.com/_u/_aristhides" target="_blank" rel="noopener noreferrer" class="flex items-center p-4 pl-16 pr-14 rounded-2xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(79,70,229,0.2)] text-white w-full">
+                    <div class="absolute left-4 flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-slate-700 bg-slate-800 group-hover:border-indigo-500 transition-colors duration-300">
                         <img 
                             src="https://drive.google.com/uc?export=view&id=1Nu2UjEKHK_TtysHSo6_g-5RUnDMMa3iO" 
                             alt="Meu Perfil"
@@ -377,9 +349,8 @@
                             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1Nu2UjEKHK_TtysHSo6_g-5RUnDMMa3iO=s220';"
                         >
                     </div>
-                    <span class="w-full text-center font-medium pl-10 pr-2">Meu Perfil Pessoal</span>
+                    <span class="w-full text-center font-medium text-sm sm:text-base line-clamp-1">Meu Perfil Pessoal</span>
                 </a>
-                <!-- Link copiado volta a ser o normal -->
                 <button onclick="copySpecificLink('https://instagram.com/_aristhides')" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-700/80 transition-colors z-20" title="Copiar este link">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
                 </button>
@@ -387,9 +358,9 @@
 
         </div>
 
-        <!-- Rodapé -->
-        <footer class="mt-16 w-full text-center text-slate-500 text-sm animate-fade-in-up" style="animation-delay: 0.6s;">
-            <p>&copy; <span id="year"></span> Aristhides TGE. Todos os direitos reservados.</p>
+        <!-- Rodapé Centralizado -->
+        <footer class="mt-16 w-full flex justify-center items-center text-center text-slate-500 text-sm animate-fade-in-up pb-8" style="animation-delay: 0.6s;">
+            <p class="w-full text-center">&copy; <span id="year"></span> Aristhides TGE. Todos os direitos reservados.</p>
         </footer>
     </main>
 
@@ -399,15 +370,12 @@
     </div>
 
     <script>
-        // Define o ano atual no rodapé
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Função para copiar o link da página inteira (usado no botão do topo)
         function copyPageUrl() {
             copySpecificLink(window.location.href);
         }
 
-        // Função para copiar um link específico (usado nos 3 pontinhos)
         function copySpecificLink(urlToCopy) {
             const tempInput = document.createElement("input");
             tempInput.value = urlToCopy;
@@ -416,7 +384,6 @@
             document.execCommand("copy");
             document.body.removeChild(tempInput);
             
-            // Mostra o aviso flutuante
             const toast = document.getElementById('toast');
             toast.classList.remove('translate-y-full', 'opacity-0');
             
